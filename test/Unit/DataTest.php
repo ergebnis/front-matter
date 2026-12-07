@@ -95,51 +95,53 @@ final class DataTest extends Framework\TestCase
     }
 
     #[Framework\Attributes\DataProvider('provideDataWhereValueIsMissingWhenKeyUsesDotNotation')]
-    public function testHasReturnsFalseWhenDataDoesNotHaveValueWhenKeyUsesDotNotation(Data $data): void
+    public function testHasReturnsFalseWhenDataDoesNotHaveValueWhenKeyUsesDotNotation(array $value): void
     {
+        $data = Data::fromArray($value);
+
         self::assertFalse($data->has('head.meta.author'));
     }
 
     /**
-     * @return \Generator<string, array{0: Data}>
+     * @return \Generator<string, array{0: array}>
      */
     public static function provideDataWhereValueIsMissingWhenKeyUsesDotNotation(): iterable
     {
         $faker = self::faker();
 
         $values = [
-            'head-meta-author-present-as-key' => Data::fromArray([
+            'head-meta-author-present-as-key' => [
                 'head.meta.author' => $faker->word(),
-            ]),
-            'head-meta-present-as-key' => Data::fromArray([
+            ],
+            'head-meta-present-as-key' => [
                 'head.meta' => [
                     'author' => $faker->word(),
                 ],
-            ]),
-            'head-meta-present-but-value-is-array-where-keys-are-integers' => Data::fromArray([
+            ],
+            'head-meta-present-but-value-is-array-where-keys-are-integers' => [
                 'head' => [
                     'meta' => $faker->words(),
                 ],
-            ]),
-            'head-meta-present-but-value-is-string' => Data::fromArray([
+            ],
+            'head-meta-present-but-value-is-string' => [
                 'head' => [
                     'meta' => $faker->word(),
                 ],
-            ]),
-            'head-not-present' => Data::fromArray([
+            ],
+            'head-not-present' => [
                 'other' => $faker->word(),
-            ]),
-            'head-present-but-value-is-array-where-keys-are-integers' => Data::fromArray([
+            ],
+            'head-present-but-value-is-array-where-keys-are-integers' => [
                 'head' => $faker->words(),
-            ]),
-            'head-present-but-value-is-string' => Data::fromArray([
+            ],
+            'head-present-but-value-is-string' => [
                 'head' => $faker->word(),
-            ]),
+            ],
         ];
 
-        foreach ($values as $key => $data) {
+        foreach ($values as $key => $value) {
             yield $key => [
-                $data,
+                $value,
             ];
         }
     }
@@ -205,8 +207,10 @@ final class DataTest extends Framework\TestCase
     }
 
     #[Framework\Attributes\DataProvider('provideDataWhereValueIsMissingWhenKeyUsesDotNotation')]
-    public function testGetThrowsFrontMatterDoesNotHaveValueExceptionWhenDataDoesNotHaveValueAndKeyUsesDotNotation(Data $data): void
+    public function testGetThrowsFrontMatterDoesNotHaveValueExceptionWhenDataDoesNotHaveValueAndKeyUsesDotNotation(array $value): void
     {
+        $data = Data::fromArray($value);
+
         $this->expectException(Exception\DataDoesNotHaveKey::class);
 
         $data->get('head.meta.author');
