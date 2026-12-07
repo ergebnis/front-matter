@@ -110,6 +110,24 @@ final class DataTest extends Framework\TestCase
         $faker = self::faker();
 
         $values = [
+            'head-meta-author-present-as-key' => [
+                'head.meta.author' => $faker->word(),
+            ],
+            'head-meta-present-as-key' => [
+                'head.meta' => [
+                    'author' => $faker->word(),
+                ],
+            ],
+            'head-meta-present-but-value-is-array-where-keys-are-integers' => [
+                'head' => [
+                    'meta' => $faker->words(),
+                ],
+            ],
+            'head-meta-present-but-value-is-string' => [
+                'head' => [
+                    'meta' => $faker->word(),
+                ],
+            ],
             'head-not-present' => [
                 'other' => $faker->word(),
             ],
@@ -118,24 +136,6 @@ final class DataTest extends Framework\TestCase
             ],
             'head-present-but-value-is-string' => [
                 'head' => $faker->word(),
-            ],
-            'head.meta-present-as-key' => [
-                'head.meta' => [
-                    'author' => $faker->word(),
-                ],
-            ],
-            'head.meta-present-but-value-is-array-where-keys-are-integers' => [
-                'head' => [
-                    'meta' => $faker->words(),
-                ],
-            ],
-            'head.meta-present-but-value-is-string' => [
-                'head' => [
-                    'meta' => $faker->word(),
-                ],
-            ],
-            'head.meta.author-present-as-key' => [
-                'head.meta.author' => $faker->word(),
             ],
         ];
 
