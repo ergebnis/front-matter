@@ -36,12 +36,12 @@ final class ParsedTest extends Framework\TestCase
 
         $frontMatter = FrontMatter::create(
             Content::fromString(<<<'TXT'
----
-foo: "bar"
-bar:
-  - "baz"
----
-TXT),
+                ---
+                foo: "bar"
+                bar:
+                  - "baz"
+                ---
+                TXT),
             Data::fromArray([
                 'foo' => 'bar',
                 'bar' => [

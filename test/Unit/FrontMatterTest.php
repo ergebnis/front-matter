@@ -34,12 +34,12 @@ final class FrontMatterTest extends Framework\TestCase
     public function testCreateReturnsFrontMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-foo: "bar"
-bar:
-  - "baz"
----
-TXT);
+            ---
+            foo: "bar"
+            bar:
+              - "baz"
+            ---
+            TXT);
 
         $data = Data::fromArray([
             'foo' => 'bar',
