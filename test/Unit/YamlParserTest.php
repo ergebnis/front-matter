@@ -48,8 +48,8 @@ final class YamlParserTest extends Framework\TestCase
     public function testHasFrontMatterReturnsFalseWhenContentIsFrontMatterDelimiter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-TXT);
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -59,9 +59,9 @@ TXT);
     public function testHasFrontMatterReturnsFalseWhenContentIsFrontMatterDelimiterWithTrailingWhitespace(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -71,11 +71,11 @@ TXT);
     public function testHasFrontMatterReturnsFalseWhenContentIsFrontMatterDelimiterWithBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-<h1>
-    Hello
-</h1>
-TXT);
+            ---
+            <h1>
+                Hello
+            </h1>
+            TXT);
 
         $parser = new YamlParser();
 
@@ -85,12 +85,12 @@ TXT);
     public function testHasFrontMatterReturnsFalseWhenContentIsFrontMatterDelimiterWithTrailingWhitespaceAndBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
-<h1>
-    Hello
-</h1>
-TXT);
+            <h1>
+                Hello
+            </h1>
+            TXT);
 
         $parser = new YamlParser();
 
@@ -100,9 +100,9 @@ TXT);
     public function testHasFrontMatterReturnsFalseWhenContentIsAlmostEmptyFrontMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
-----
---
-TXT);
+            ----
+            --
+            TXT);
 
         $parser = new YamlParser();
 
@@ -112,9 +112,9 @@ TXT);
     public function testHasFrontMatterReturnsTrueWhenContentIsEmptyFrontMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
----
-TXT);
+            ---
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -124,10 +124,10 @@ TXT);
     public function testHasFrontMatterReturnsTrueWhenContentHasEmptyFrontMatterAndBlankBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
----
+            ---
+            ---
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -137,14 +137,14 @@ TXT);
     public function testHasFrontMatterReturnsTrueWhenContentHasEmptyFrontMatterAndBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
----
+            ---
+            ---
 
-<h1>
-    Hello
-</h1>
+            <h1>
+                Hello
+            </h1>
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -154,11 +154,11 @@ TXT);
     public function testHasFrontMatterReturnsTrueWhenContentIsEmptyFrontMatterWithWhitespace(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
 
----
-TXT);
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -168,12 +168,12 @@ TXT);
     public function testHasFrontMatterReturnsTrueWhenContentHasEmptyFrontMatterWithWhitespaceAndBlankBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
 
----
+            ---
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -183,16 +183,16 @@ TXT);
     public function testHasFrontMatterReturnsTrueWhenContentHasEmptyFrontMatterWithWhitespaceAndBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
 
----
+            ---
 
-<h1>
-    Hello
-</h1>
+            <h1>
+                Hello
+            </h1>
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -202,13 +202,13 @@ TXT);
     public function testHasFrontMatterReturnsTrueWhenContentIsNonEmptyFrontMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-foo: bar
-baz:
-    - qux
-    - quz
----
-TXT);
+            ---
+            foo: bar
+            baz:
+                - qux
+                - quz
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -218,15 +218,15 @@ TXT);
     public function testHasFrontMatterReturnsTrueWhenContentHasNonEmptyFrontMatterAndBlankBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-foo: bar
-baz:
-    - qux
-    - quz
----
+            ---
+            foo: bar
+            baz:
+                - qux
+                - quz
+            ---
 
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -236,18 +236,18 @@ TXT);
     public function testHasFrontMatterReturnsTrueWhenContentHasNonEmptyFrontMatterAndBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-foo: bar
-baz:
-    - qux
-    - quz
----
+            ---
+            foo: bar
+            baz:
+                - qux
+                - quz
+            ---
 
-<h1>
-    Hello
-</h1>
+            <h1>
+                Hello
+            </h1>
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -257,15 +257,15 @@ TXT);
     public function testHasFrontMatterReturnsTrueWhenContentIsNonEmptyFrontMatterWithWhitespace(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
-foo: bar
-baz:
-    - qux
-    - quz
+            foo: bar
+            baz:
+                - qux
+                - quz
 
----
-TXT);
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -275,17 +275,17 @@ TXT);
     public function testHasFrontMatterReturnsTrueWhenContentHasNonEmptyFrontMatterWithWhitespaceAndBlankBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
-foo: bar
-baz:
-    - qux
-    - quz
+            foo: bar
+            baz:
+                - qux
+                - quz
 
----
+            ---
 
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -295,20 +295,20 @@ TXT);
     public function testHasFrontMatterReturnsTrueWhenContentHasNonEmptyFrontMatterWithWhitespaceAndBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
-foo: bar
-baz:
-    - qux
-    - quz
+            foo: bar
+            baz:
+                - qux
+                - quz
 
----
+            ---
 
-<h1>
-    Hello
-</h1>
+            <h1>
+                Hello
+            </h1>
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -318,8 +318,8 @@ TXT);
     public function testParseReturnsParsedWhenContentIsFrontMatterDelimiter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-TXT);
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -328,8 +328,8 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::empty(),
             BodyMatter::create(Content::fromString(<<<'TXT'
----
-TXT)),
+                ---
+                TXT)),
         );
 
         self::assertEquals($expected, $parsed);
@@ -338,9 +338,9 @@ TXT)),
     public function testParseReturnsParsedWhenContentIsFrontMatterDelimiterWithTrailingWhitespace(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -349,9 +349,9 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::empty(),
             BodyMatter::create(Content::fromString(<<<'TXT'
----
+                ---
 
-TXT)),
+                TXT)),
         );
 
         self::assertEquals($expected, $parsed);
@@ -360,11 +360,11 @@ TXT)),
     public function testParseReturnsParsedWhenContentIsFrontMatterDelimiterWithBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-<h1>
-    Hello
-</h1>
-TXT);
+            ---
+            <h1>
+                Hello
+            </h1>
+            TXT);
 
         $parser = new YamlParser();
 
@@ -373,11 +373,11 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::empty(),
             BodyMatter::create(Content::fromString(<<<'TXT'
----
-<h1>
-    Hello
-</h1>
-TXT)),
+                ---
+                <h1>
+                    Hello
+                </h1>
+                TXT)),
         );
 
         self::assertEquals($expected, $parsed);
@@ -386,12 +386,12 @@ TXT)),
     public function testParseReturnsParsedWhenContentIsFrontMatterDelimiterWithTrailingWhitespaceAndBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
-<h1>
-    Hello
-</h1>
-TXT);
+            <h1>
+                Hello
+            </h1>
+            TXT);
 
         $parser = new YamlParser();
 
@@ -403,12 +403,12 @@ TXT);
                 Data::empty(),
             ),
             BodyMatter::create(Content::fromString(<<<'TXT'
----
+                ---
 
-<h1>
-    Hello
-</h1>
-TXT)),
+                <h1>
+                    Hello
+                </h1>
+                TXT)),
         );
 
         self::assertEquals($expected, $parsed);
@@ -417,9 +417,9 @@ TXT)),
     public function testParseReturnsParsedWhenContentIsAlmostEmptyFrontMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
-----
---
-TXT);
+            ----
+            --
+            TXT);
 
         $parser = new YamlParser();
 
@@ -428,9 +428,9 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::empty(),
             BodyMatter::create(Content::fromString(<<<'TXT'
-----
---
-TXT)),
+                ----
+                --
+                TXT)),
         );
 
         self::assertEquals($expected, $parsed);
@@ -439,9 +439,9 @@ TXT)),
     public function testParseReturnsParsedWhenContentIsEmptyFrontMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
----
-TXT);
+            ---
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -450,9 +450,9 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::create(
                 Content::fromString(<<<'TXT'
----
----
-TXT),
+                    ---
+                    ---
+                    TXT),
                 Data::empty(),
             ),
             BodyMatter::create(Content::empty()),
@@ -464,10 +464,10 @@ TXT),
     public function testParseReturnsParsedWhenContentHasEmptyFrontMatterAndBlankBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
----
+            ---
+            ---
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -476,10 +476,10 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::create(
                 Content::fromString(<<<'TXT'
----
----
+                    ---
+                    ---
 
-TXT),
+                    TXT),
                 Data::empty(),
             ),
             BodyMatter::create(Content::empty()),
@@ -491,14 +491,14 @@ TXT),
     public function testParseReturnsParsedWhenContentHasEmptyFrontMatterAndBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
----
+            ---
+            ---
 
-<h1>
-    Hello
-</h1>
+            <h1>
+                Hello
+            </h1>
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -507,19 +507,19 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::create(
                 Content::fromString(<<<'TXT'
----
----
+                    ---
+                    ---
 
-TXT),
+                    TXT),
                 Data::empty(),
             ),
             BodyMatter::create(Content::fromString(<<<'TXT'
 
-<h1>
-    Hello
-</h1>
+                <h1>
+                    Hello
+                </h1>
 
-TXT)),
+                TXT)),
         );
 
         self::assertEquals($expected, $parsed);
@@ -528,11 +528,11 @@ TXT)),
     public function testParseReturnsParsedWhenContentIsEmptyFrontMatterWithWhitespace(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
 
----
-TXT);
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -541,11 +541,11 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::create(
                 Content::fromString(<<<'TXT'
----
+                    ---
 
 
----
-TXT),
+                    ---
+                    TXT),
                 Data::empty(),
             ),
             BodyMatter::create(Content::empty()),
@@ -557,12 +557,12 @@ TXT),
     public function testParseReturnsParsedWhenContentHasEmptyFrontMatterWithWhitespaceAndBlankBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
 
----
+            ---
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -571,12 +571,12 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::create(
                 Content::fromString(<<<'TXT'
----
+                    ---
 
 
----
+                    ---
 
-TXT),
+                    TXT),
                 Data::empty(),
             ),
             BodyMatter::create(Content::empty()),
@@ -588,16 +588,16 @@ TXT),
     public function testParseReturnsParsedWhenContentHasEmptyFrontMatterWithWhitespaceAndBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
 
----
+            ---
 
-<h1>
-    Hello
-</h1>
+            <h1>
+                Hello
+            </h1>
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -606,21 +606,21 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::create(
                 Content::fromString(<<<'TXT'
----
+                    ---
 
 
----
+                    ---
 
-TXT),
+                    TXT),
                 Data::empty(),
             ),
             BodyMatter::create(Content::fromString(<<<'TXT'
 
-<h1>
-    Hello
-</h1>
+                <h1>
+                    Hello
+                </h1>
 
-TXT)),
+                TXT)),
         );
 
         self::assertEquals($expected, $parsed);
@@ -629,11 +629,11 @@ TXT)),
     public function testParseThrowsFrontMatterCanNotBeParsedWhenFrontMatterCanNotBeParsed(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-foo: bar
-baz
----
-TXT);
+            ---
+            foo: bar
+            baz
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -645,10 +645,10 @@ TXT);
     public function testParseThrowsFrontMatterIsNotAnObjectWhenFrontMatterIsFalse(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-false
----
-TXT);
+            ---
+            false
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -660,10 +660,10 @@ TXT);
     public function testParseThrowsFrontMatterIsNotAnObjectWhenFrontMatterIsTrue(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-true
----
-TXT);
+            ---
+            true
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -675,10 +675,10 @@ TXT);
     public function testParseThrowsFrontMatterIsNotAnObjectWhenFrontMatterIsString(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-foo
----
-TXT);
+            ---
+            foo
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -690,10 +690,10 @@ TXT);
     public function testParseThrowsFrontMatterIsNotAnObjectWhenFrontMatterIsInt(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-123
----
-TXT);
+            ---
+            123
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -705,10 +705,10 @@ TXT);
     public function testParseThrowsInvalidFrontMatterWhenFrontMatterIsFloat(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-3.14
----
-TXT);
+            ---
+            3.14
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -720,11 +720,11 @@ TXT);
     public function testParseThrowsFrontMatterIsNotAnObjectWhenFrontMatterIsArray(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-- "foo"
-- "bar"
----
-TXT);
+            ---
+            - "foo"
+            - "bar"
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -736,13 +736,13 @@ TXT);
     public function testParseReturnsParsedWhenContentIsNonEmptyFrontMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-foo: bar
-baz:
-    - qux
-    - quz
----
-TXT);
+            ---
+            foo: bar
+            baz:
+                - qux
+                - quz
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -751,13 +751,13 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::create(
                 Content::fromString(<<<'TXT'
----
-foo: bar
-baz:
-    - qux
-    - quz
----
-TXT),
+                    ---
+                    foo: bar
+                    baz:
+                        - qux
+                        - quz
+                    ---
+                    TXT),
                 Data::fromArray([
                     'foo' => 'bar',
                     'baz' => [
@@ -775,15 +775,15 @@ TXT),
     public function testParseReturnsParsedWhenContentHasNonEmptyFrontMatterAndBlankBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-foo: bar
-baz:
-    - qux
-    - quz
----
+            ---
+            foo: bar
+            baz:
+                - qux
+                - quz
+            ---
 
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -792,14 +792,14 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::create(
                 Content::fromString(<<<'TXT'
----
-foo: bar
-baz:
-    - qux
-    - quz
----
+                    ---
+                    foo: bar
+                    baz:
+                        - qux
+                        - quz
+                    ---
 
-TXT),
+                    TXT),
                 Data::fromArray([
                     'foo' => 'bar',
                     'baz' => [
@@ -811,7 +811,7 @@ TXT),
             BodyMatter::create(Content::fromString(<<<'TXT'
 
 
-TXT)),
+                TXT)),
         );
 
         self::assertEquals($expected, $parsed);
@@ -820,18 +820,18 @@ TXT)),
     public function testParseReturnsParsedWhenContentHasNonEmptyFrontMatterAndBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
-foo: bar
-baz:
-    - qux
-    - quz
----
+            ---
+            foo: bar
+            baz:
+                - qux
+                - quz
+            ---
 
-<h1>
-    Hello
-</h1>
+            <h1>
+                Hello
+            </h1>
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -840,14 +840,14 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::create(
                 Content::fromString(<<<'TXT'
----
-foo: bar
-baz:
-    - qux
-    - quz
----
+                    ---
+                    foo: bar
+                    baz:
+                        - qux
+                        - quz
+                    ---
 
-TXT),
+                    TXT),
                 Data::fromArray([
                     'foo' => 'bar',
                     'baz' => [
@@ -858,11 +858,11 @@ TXT),
             ),
             BodyMatter::create(Content::fromString(<<<'TXT'
 
-<h1>
-    Hello
-</h1>
+                <h1>
+                    Hello
+                </h1>
 
-TXT)),
+                TXT)),
         );
 
         self::assertEquals($expected, $parsed);
@@ -871,15 +871,15 @@ TXT)),
     public function testParseReturnsParsedWhenContentIsNonEmptyFrontMatterWithWhitespace(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
-foo: bar
-baz:
-    - qux
-    - quz
+            foo: bar
+            baz:
+                - qux
+                - quz
 
----
-TXT);
+            ---
+            TXT);
 
         $parser = new YamlParser();
 
@@ -888,15 +888,15 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::create(
                 Content::fromString(<<<'TXT'
----
+                    ---
 
-foo: bar
-baz:
-    - qux
-    - quz
+                    foo: bar
+                    baz:
+                        - qux
+                        - quz
 
----
-TXT),
+                    ---
+                    TXT),
                 Data::fromArray([
                     'foo' => 'bar',
                     'baz' => [
@@ -914,17 +914,17 @@ TXT),
     public function testParseReturnsParsedWhenContentHasNonEmptyFrontMatterWithWhitespaceAndBlankBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
-foo: bar
-baz:
-    - qux
-    - quz
+            foo: bar
+            baz:
+                - qux
+                - quz
 
----
+            ---
 
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -933,16 +933,16 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::create(
                 Content::fromString(<<<'TXT'
----
+                    ---
 
-foo: bar
-baz:
-    - qux
-    - quz
+                    foo: bar
+                    baz:
+                        - qux
+                        - quz
 
----
+                    ---
 
-TXT),
+                    TXT),
                 Data::fromArray([
                     'foo' => 'bar',
                     'baz' => [
@@ -954,7 +954,7 @@ TXT),
             BodyMatter::create(Content::fromString(<<<'TXT'
 
 
-TXT)),
+                TXT)),
         );
 
         self::assertEquals($expected, $parsed);
@@ -963,20 +963,20 @@ TXT)),
     public function testParseReturnsParsedWhenContentHasNonEmptyFrontMatterWithWhitespaceAndBodyMatter(): void
     {
         $content = Content::fromString(<<<'TXT'
----
+            ---
 
-foo: bar
-baz:
-    - qux
-    - quz
+            foo: bar
+            baz:
+                - qux
+                - quz
 
----
+            ---
 
-<h1>
-    Hello
-</h1>
+            <h1>
+                Hello
+            </h1>
 
-TXT);
+            TXT);
 
         $parser = new YamlParser();
 
@@ -985,16 +985,16 @@ TXT);
         $expected = Parsed::create(
             FrontMatter::create(
                 Content::fromString(<<<'TXT'
----
+                    ---
 
-foo: bar
-baz:
-    - qux
-    - quz
+                    foo: bar
+                    baz:
+                        - qux
+                        - quz
 
----
+                    ---
 
-TXT),
+                    TXT),
                 Data::fromArray([
                     'foo' => 'bar',
                     'baz' => [
@@ -1005,11 +1005,11 @@ TXT),
             ),
             BodyMatter::create(Content::fromString(<<<'TXT'
 
-<h1>
-    Hello
-</h1>
+                <h1>
+                    Hello
+                </h1>
 
-TXT)),
+                TXT)),
         );
 
         self::assertEquals($expected, $parsed);
